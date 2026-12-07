@@ -1,0 +1,17 @@
+{
+  "schema_version": "guild.module_manifest.v1",
+  "id": "config",
+  "title": "Configuration",
+  "kind": "substrate",
+  "implementation_mode": "workflow-backed",
+  "description": "Owns settings schema, config rendering, config command behavior, and layered settings resolution.",
+  "depends_on": ["capability", "host-runtime", "kernel", "security", "state", "telemetry"],
+  "owns": {
+    "commands": ["config"],
+    "scripts": [
+      "config-cmd",
+      "config-cmd-keys",
+      "read-guild-config"
+    ]
+  }
+}

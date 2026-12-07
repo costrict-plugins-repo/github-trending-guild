@@ -1,0 +1,26 @@
+{
+  "schema_version": "guild.module_manifest.v1",
+  "id": "kernel",
+  "title": "Plugin Kernel",
+  "kind": "substrate",
+  "implementation_mode": "workflow-backed",
+  "description": "Owns module registration conventions and plugin-wide bootstrap principles.",
+  "owns": {
+    "skills": [
+      "using-guild"
+    ],
+    "hooks": [
+      "SessionStart:detect-guild-version.js",
+      "SessionStart:session-banner.js",
+      "SessionStart:update-check.js",
+      "SessionStart:using-guild-bootstrap.js",
+      "UserPromptSubmit:prompt-gate.js"
+    ],
+    "scripts": [
+      "check-path-containment",
+      "lint/path-containment-registry",
+      "lint/path-containment-scan",
+      "types/js-yaml.d"
+    ]
+  }
+}

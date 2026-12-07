@@ -1,0 +1,77 @@
+{
+  "schema_version": "guild.adapter_map.v2",
+  "family": "antigravity",
+  "host_ids": [
+    "antigravity-cli"
+  ],
+  "package_trees": [
+    "antigravity"
+  ],
+  "projects": {
+    "manifest": "plugin.json",
+    "hooks": "hooks.json",
+    "instructions": ".agents/skills/guild/"
+  },
+  "runtime": [
+    "runtime/",
+    "hooks/dist/"
+  ],
+  "never_projects": [
+    "src/domains/**/*.ts"
+  ],
+  "rungs": "src/adapters/adapter.lock.json#/families/antigravity",
+  "register": "plugin-manifest",
+  "codec": {
+    "id": "antigravity",
+    "revision": 1
+  },
+  "hooks_config": "hooks.json (plugin root, run with the plugin root as cwd); .agents/hooks.json; ~/.gemini/config/hooks.json",
+  "events": {
+    "SessionStart": "SessionStart",
+    "UserPromptSubmit": null,
+    "PreToolUse": "PreToolUse",
+    "PostToolUse": "PostToolUse",
+    "PreCompact": null,
+    "SubagentStop": null,
+    "Stop": "Stop",
+    "TaskCreated": null,
+    "TaskCompleted": null,
+    "TeammateIdle": null,
+    "SessionEnd": null,
+    "SubagentStart": null
+  },
+  "decode": {
+    "session_key": "conversationId",
+    "cwd": "cwd",
+    "tool": "toolCall.name",
+    "input": "toolCall.args",
+    "result": "result",
+    "call_id": "toolCall.id",
+    "agent_id": null
+  },
+  "encode": {
+    "SessionStart": {
+      "context": "injectSteps[].systemMessage.systemMessage",
+      "banner": "injectSteps[].systemMessage.systemMessage"
+    },
+    "PreToolUse": {
+      "deny": "decision=deny",
+      "ask": "decision=ask",
+      "input_patch": "overwrite"
+    },
+    "PostToolUse": {
+      "context": "stderr"
+    },
+    "Stop": {
+      "context": "stderr",
+      "block": "decision=continue"
+    }
+  },
+  "surfaces": {
+    "mcp": ".agents/mcp_config.json",
+    "skills": ".agents/skills/",
+    "agents": ".agents/agents/",
+    "commands": null,
+    "instructions": "AGENTS.md"
+  }
+}

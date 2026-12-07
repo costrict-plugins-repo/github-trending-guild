@@ -1,0 +1,17 @@
+{
+  "schema_version": "guild.module_manifest.v1",
+  "id": "docs-sync",
+  "title": "Docs Sync",
+  "kind": "operator",
+  "implementation_mode": "workflow-backed",
+  "description": "Checks documentation hygiene, docs/code drift, command coverage, and workspace doc-sync gates.",
+  "depends_on": ["distribution", "kernel", "knowledge", "learning", "migrations", "state", "workspace"],
+  "owns": {
+    "scripts": [
+      "package/check-command-coverage",
+      "package/check-doc-sync",
+      "wiki-lint-checks"
+    ],
+    "script_id_prefixes": ["docs-hygiene/"]
+  }
+}

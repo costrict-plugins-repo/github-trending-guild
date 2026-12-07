@@ -1,0 +1,39 @@
+{
+  "schema_version": "guild.module_manifest.v1",
+  "id": "knowledge",
+  "title": "Knowledge",
+  "kind": "capability",
+  "implementation_mode": "workflow-backed",
+  "description": "Owns wiki, recall, learn-* flows, knowledge graph outputs, links, and the guild-knowledge MCP surface.",
+  "depends_on": [
+    "kernel",
+    "learning",
+    "lifecycle",
+    "security",
+    "state"
+  ],
+  "owns": {
+    "commands": [
+      "learn",
+      "wiki"
+    ],
+    "skills": [
+      "guild-learn",
+      "guild-wiki"
+    ],
+    "mcp_servers": [
+      "guild-knowledge"
+    ],
+    "scripts": [
+      "ingest-similarity",
+      "kb-snapshot",
+      "knowledge",
+      "knowledge-links-builder",
+      "knowledge-links-traverse",
+      "recall",
+      "wiki-promote",
+      "wiki-revert",
+      "wiki-write"
+    ]
+  }
+}

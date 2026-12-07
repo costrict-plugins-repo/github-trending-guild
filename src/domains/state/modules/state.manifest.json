@@ -1,0 +1,24 @@
+{
+  "schema_version": "guild.module_manifest.v1",
+  "id": "state",
+  "title": "Guild State",
+  "kind": "substrate",
+  "implementation_mode": "workflow-backed",
+  "description": "Owns .guild root/path discovery, artifact paths, run replay/export, retention, and durable state helpers.",
+  "depends_on": [
+    "kernel",
+    "migrations"
+  ],
+  "owns": {
+    "hooks": [
+      "PreCompact:pre-compact.js",
+      "SessionStart:session-reanchor.js",
+      "Stop:lean-lead-guard.js",
+      "Stop:lifecycle-gate.js"
+    ],
+    "scripts": [
+      "lib/retention",
+      "storage-gc"
+    ]
+  }
+}

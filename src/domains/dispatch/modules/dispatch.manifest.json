@@ -1,0 +1,35 @@
+{
+  "schema_version": "guild.module_manifest.v1",
+  "id": "dispatch",
+  "title": "Dispatch",
+  "kind": "substrate",
+  "implementation_mode": "workflow-backed",
+  "description": "Transports prompts to Agent, tmux, in-process, remote, and deferred execution backends.",
+  "depends_on": [
+    "capability",
+    "communication",
+    "config",
+    "documents",
+    "host-runtime",
+    "kernel",
+    "lifecycle",
+    "prompting",
+    "review",
+    "state",
+    "teams",
+    "telemetry"
+  ],
+  "owns": {
+    "scripts": [
+      "agent-team-launcher",
+      "pane-dispatch-trace",
+      "pane-send",
+      "resolve-specialist-capability-scope",
+      "task-cell-ack",
+      "task-cell-api",
+      "task-cell-audit",
+      "task-cell-controller",
+      "task-cell-team-result"
+    ]
+  }
+}
